@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timesuite.vercel.app/sitemap.xml
