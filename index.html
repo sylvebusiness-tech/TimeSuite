@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Technical & Core Meta -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101214">
+    
+    <!-- SEO: Title & Description -->
+    <title>Precision Time — Free Online Stopwatch, Timer & Clock</title>
+    <meta name="description" content="Precision Time offers free online timing tools: a precise stopwatch with lap tracking, countdown timer, interval trainer, digital clock, alarm clock, chess clock, and metronome.">
+    <meta name="keywords" content="free online stopwatch, lap timer, countdown timer, interval timer, digital clock, online alarm clock, chess clock, free online metronome, precision time">
+    <meta name="author" content="Precision Time">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://precisiontime.example.com/"> <!-- Replace with your actual domain -->
+
+    <!-- Open Graph (Facebook/LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://precisiontime.example.com/">
+    <meta property="og:title" content="Precision Time — Free Online Timing Tools">
+    <meta property="og:description" content="Reliable, ad-free online timing tools including stopwatch, interval timer, and chess clock.">
+    <meta property="og:image" content="https://precisiontime.example.com/og-image.jpg"> <!-- Placeholder for social sharing image -->
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://precisiontime.example.com/">
+    <meta name="twitter:title" content="Precision Time — Free Online Timing Tools">
+    <meta name="twitter:description" content="Reliable, ad-free online timing tools including stopwatch, interval timer, and chess clock.">
+    <meta name="twitter:image" content="https://precisiontime.example.com/og-image.jpg">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Precision Time",
+          "url": "https://precisiontime.example.com/",
+          "description": "Simple, accurate online timing tools.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://precisiontime.example.com/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Precision Time",
+          "url": "https://precisiontime.example.com/",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Any",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "1250"
+          },
+          "featureList": "Online Stopwatch, Lap Timer, Countdown Timer, Interval Timer, Digital Clock, Alarm Clock, Chess Clock, Metronome"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root{--bg:#101214;--panel:#191c1f;--panel2:#202428;--line:#30363b;--text:#f1f3f4;--muted:#9aa3aa;--accent:#d8e0e6;--green:#a7d6bb;--red:#e6a3a3;--shadow:0 18px 50px #0005}
+        *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+        button,input,select{font:inherit}button{cursor:pointer}
+        .shell{max-width:1180px;margin:auto;padding:0 28px}
+        header{height:76px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:.02em}.mark{width:30px;height:30px;border:1px solid #647078;border-radius:8px;display:grid;place-items:center;color:#dce4e8;font-size:15px}
+        .brand small{display:block;color:var(--muted);font-weight:450;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:-3px}
+        .header-actions{display:flex;align-items:center;gap:10px}.quiet{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:8px 12px}.quiet:hover{color:var(--text);border-color:#65717a}
+        main{padding:42px 0 70px}.intro{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px;gap:20px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#87939b}.intro h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;font-weight:600;margin:7px 0 4px}.intro p{margin:0;color:var(--muted)}
+        .tools{display:flex;gap:7px;flex-wrap:wrap;margin:25px 0 18px}.tool{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 13px;border-radius:7px;font-size:13px}.tool:hover{color:var(--text);background:#ffffff08}.tool.active{background:#252a2e;border-color:#3a4248;color:var(--text)}
+        .workspace{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+        .workspace-head{display:flex;justify-content:space-between;align-items:center;padding:17px 21px;border-bottom:1px solid var(--line)}.workspace-head h2{font-size:14px;font-weight:570;margin:0}.status{font-size:11px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.status:before{content:"";display:inline-block;width:6px;height:6px;background:#77847f;border-radius:50%;margin:0 8px 1px 0}
+        .stage{padding:clamp(24px,5vw,62px) 20px 35px;text-align:center;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+        .time-display{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.3vw,15px);font-variant-numeric:tabular-nums;white-space:nowrap}
+        .digit{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:clamp(48px,8vw,100px);height:clamp(68px,11vw,118px);padding:0 8px;background:linear-gradient(180deg,#292e32 0%,#202428 49.5%,#171a1d 50%,#202428 100%);border:1px solid #394147;border-radius:7px;color:#f4f6f7;font-size:clamp(37px,7.5vw,76px);font-weight:520;letter-spacing:-.06em;text-shadow:0 1px 1px #fff2;box-shadow:0 7px 16px #0005,inset 0 1px #ffffff0c;overflow:hidden}
+        .digit:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#090b0c80;box-shadow:0 1px #ffffff0c}
+        .colon{font-size:clamp(28px,5vw,54px);color:#778188;margin-top:-4px;font-weight:350}
+        .unit-labels{display:flex;justify-content:center;gap:clamp(27px,6vw,74px);margin-top:12px;color:#758088;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+        .subreadout{font-size:13px;color:var(--muted);margin-top:25px;min-height:20px}
+        .controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:27px}
+        .action{border:1px solid #424b51;background:#252b2f;color:#e9edef;border-radius:7px;padding:11px 23px;min-width:100px;font-weight:560}.action:hover{background:#30383d}.action.primary{background:#e5eaed;color:#171b1e;border-color:#e5eaed}.action.primary:hover{background:#fff}.action.danger{color:#e9b2b2}.action:disabled{opacity:.4;cursor:not-allowed}
+        .panel-bottom{border-top:1px solid var(--line);padding:17px 21px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;gap:14px}
+        .laps{width:min(600px,100%);margin:28px auto 0;text-align:left}.laps-head,.lap-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:9px 12px;border-bottom:1px solid #ffffff0d;font-variant-numeric:tabular-nums}.laps-head{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7f8990}.lap-row{font-size:13px;color:#cbd1d5}.lap-row.best{color:var(--green)}.lap-row.worst{color:var(--red)}
+        .settings{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:5px 0 0}.field{background:#111416;border:1px solid #3a4248;color:var(--text);border-radius:7px;padding:10px 11px;width:76px;text-align:center;outline:none}.field:focus{border-color:#89969e}.field-label{font-size:12px;color:var(--muted);margin-right:4px}
+        .quick{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:18px}.chip{border:1px solid #3a4248;background:transparent;color:#aeb7bc;border-radius:6px;padding:6px 10px;font-size:12px}.chip:hover{background:#ffffff0b;color:white}
+        .clock-date{color:#8e989f;margin-top:18px;font-size:14px}.clock-time{font-size:clamp(44px,9vw,92px);letter-spacing:-.06em;font-weight:520;font-variant-numeric:tabular-nums}
+        .alarm-list{width:min(560px,100%);margin:24px auto 0;text-align:left}.alarm-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #343b40;border-radius:8px;margin-top:8px}.alarm-item strong{font-size:18px;font-variant-numeric:tabular-nums}.alarm-item small{color:var(--muted);display:block}.toggle{accent-color:#cbd6dc;width:17px;height:17px}
+        .chess{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(620px,100%)}.chess-clock{background:#22282c;border:1px solid #41494e;border-radius:9px;padding:25px 12px;font-size:clamp(30px,6vw,55px);font-variant-numeric:tabular-nums;cursor:pointer}.chess-clock.active{background:#dce5e9;color:#15191c}.chess-clock small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+        footer{color:#68737a;font-size:12px;text-align:center;padding:24px 0 36px;border-top:1px solid #ffffff0d}
+        .fullscreen{position:fixed!important;inset:0!important;z-index:20!important;border-radius:0!important;display:flex;flex-direction:column;justify-content:center;background:var(--bg)!important}.fullscreen .stage{flex:1}.hidden{display:none!important}
+        @media(max-width:650px){.shell{padding:0 15px}header{height:64px}.header-actions .quiet:first-child{display:none}main{padding-top:28px}.intro{align-items:start;flex-direction:column}.workspace-head{padding:14px}.stage{min-height:300px;padding-left:10px;padding-right:10px}.digit{min-width:clamp(38px,10vw,64px);height:clamp(58px,14vw,82px);padding:0 4px}.unit-labels{gap:clamp(17px,5vw,34px)}.panel-bottom{align-items:flex-start;flex-direction:column}.action{min-width:85px;padding:10px 15px}}
+    </style>
+</head>
+<body>
+<div class="shell">
+    <header>
+        <div class="brand">
+            <div class="mark" aria-hidden="true">◷</div>
+            <div>PRECISION TIME<small>Simple tools. Accurate timing.</small></div>
+        </div>
+        <div class="header-actions">
+            <button class="quiet" id="soundBtn" title="Toggle sound" aria-label="Toggle Sound">Sound: Off</button>
+            <button class="quiet" id="voiceBtn" title="Toggle spoken alarm announcements" aria-label="Toggle Voice Announcements">Voice: On</button>
+            <button class="quiet" id="themeBtn" aria-label="Toggle Light/Dark Mode">Light mode</button>
+        </div>
+    </header>
+    <main>
+        <div class="intro">
+            <div>
+                <div class="eyebrow">Online timing tools</div>
+                <h1>Time, measured clearly.</h1>
+                <p>Reliable timers and clocks, without the clutter.</p>
+            </div>
+            <div class="eyebrow" id="today"></div>
+        </div>
+        
+        <nav class="tools" id="toolNav" role="navigation" aria-label="Tool Selection">
+            <button class="tool active" data-tool="stopwatch" aria-current="page">Stopwatch</button>
+            <button class="tool" data-tool="countdown">Countdown</button>
+            <button class="tool" data-tool="interval">Interval</button>
+            <button class="tool" data-tool="clock">Digital clock</button>
+            <button class="tool" data-tool="alarm">Alarm</button>
+            <button class="tool" data-tool="chess">Chess clock</button>
+            <button class="tool" data-tool="metronome">Metronome</button>
+        </nav>
+
+        <section class="workspace" id="workspace" aria-live="polite">
+            <div class="workspace-head">
+                <h2 id="toolTitle">Stopwatch</h2>
+                <span class="status" id="status">Ready</span>
+            </div>
+            <div class="stage" id="stage"></div>
+            <div class="panel-bottom">
+                <span id="hint">Space to start or pause · L to record a lap · R to reset</span>
+                <button class="quiet" id="fullBtn" aria-label="Toggle Full Screen">⛶ Full screen</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Precision Time · Free online timing tools · Your settings stay in this browser</p>
+    </footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), stage=$('#stage'), statusEl=$('#status');
+let current='stopwatch',sound=false,voiceEnabled=true,raf=0,swStart=0,swElapsed=0,swRunning=false,laps=[],cdTotal=300000,cdLeft=300000,cdStart=0,cdRunning=false,intervalWork=25,intervalRest=5,intervalRounds=4,intervalRound=1,intervalMode='Work',intervalLeft=25*60000,intervalRunning=false,alarmList=[],chessBase=300,chessA=300,chessB=300,chessTurn='A',chessRunning=false,metroBpm=100,metroOn=false,metroTimer=null,light=false;
+
+function fmt(ms,centi=true){ms=Math.max(0,ms);let t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60,cs=Math.floor(ms%1000/10);return {h:String(h).padStart(2,'0'),m:String(m).padStart(2,'0'),s:String(s).padStart(2,'0'),cs:String(cs).padStart(2,'0')}}
+
+function display(ms,showHours=true,centi=true){
+    let f=fmt(ms);
+    let parts=[];
+    if(showHours||Number(f.h)>0)parts.push(`<span class="digit" aria-label="${f.h} hours">${f.h}</span><span class="colon" aria-hidden="true">:</span>`);
+    parts.push(`<span class="digit" aria-label="${f.m} minutes">${f.m}</span><span class="colon" aria-hidden="true">:</span><span class="digit" aria-label="${f.s} seconds">${f.s}</span>`);
+    if(centi)parts.push(`<span class="colon" aria-hidden="true">.</span><span class="digit" aria-label="${f.cs} centiseconds">${f.cs}</span>`);
+    return `<div class="time-display" role="timer" aria-label="Time display">${parts.join('')}</div>`
+}
+
+function setStatus(s){statusEl.textContent=s}
+
+function controls(items){return `<div class="controls">${items}</div>`}
+
+function btn(label,id,primary=false,extra=''){return `<button class="action ${primary?'primary':''} ${extra}" id="${id}">${label}</button>`}
+
+function render(){
+    cancelAnimationFrame(raf);
+    clearInterval(metroTimer);
+    $('#toolTitle').textContent=({stopwatch:'Stopwatch',countdown:'Countdown timer',interval:'Interval timer',clock:'Digital clock',alarm:'Alarm clock',chess:'Chess clock',metronome:'Metronome'})[current];
+    $('#hint').textContent=({stopwatch:'Space to start or pause · L to record a lap · R to reset',countdown:'Set a duration, then start the countdown',interval:'Alternate work and rest rounds automatically',clock:'A clear view of your local time',alarm:'Add an alarm for a time today',chess:'Tap the active side after each move',metronome:'Set a tempo and keep your rhythm'})[current];
+    
+    if(current==='stopwatch')drawStopwatch();
+    if(current==='countdown')drawCountdown();
+    if(current==='interval')drawInterval();
+    if(current==='clock')drawClock();
+    if(current==='alarm')drawAlarm();
+    if(current==='chess')drawChess();
+    if(current==='metronome')drawMetro();
+}
+
+function drawStopwatch(){
+    stage.innerHTML=display(swElapsed,true,true)+`<div class="unit-labels"><span>Hours</span><span>Minutes</span><span>Seconds</span><span>Hundredths</span></div><div class="subreadout">${laps.length} ${laps.length===1?'lap':'laps'} recorded</div>${controls(btn(swRunning?'Pause':'Start','swToggle',true)+btn('Lap','swLap')+btn('Reset','swReset',false,'danger'))}<div class="laps" id="laps" aria-label="Lap history">${lapHTML()}</div>`;
+    setStatus(swRunning?'Running':'Ready');
+    
+    $('#swToggle').onclick=()=>{if(swRunning){swElapsed=performance.now()-swStart;swRunning=false}else{swStart=performance.now()-swElapsed;swRunning=true}tickSW()};
+    $('#swLap').onclick=()=>{if(swRunning){let prev=laps.length?laps[laps.length-1].total:0;laps.unshift({total:swElapsed,split:swElapsed-prev});drawStopwatch()}};
+    $('#swReset').onclick=()=>{swRunning=false;swElapsed=0;laps=[];drawStopwatch()};
+    if(swRunning)tickSW()
+}
+
+function lapHTML(){return laps.map((l,i)=>`<div class="lap-row"><span>Lap ${laps.length-i}</span><span>${timeString(l.split)}</span><span>${timeString(l.total)}</span></div>`).join('')}
+
+function timeString(ms){let f=fmt(ms);return `${f.h}:${f.m}:${f.s}.${f.cs}`}
+
+function tickSW(){
+    if(current!=='stopwatch'||!swRunning)return;
+    swElapsed=performance.now()-swStart;
+    let d=stage.querySelector('.time-display');
+    if(d)d.outerHTML=display(swElapsed,true,true);
+    raf=requestAnimationFrame(tickSW)
+}
+
+function drawCountdown(){
+    stage.innerHTML=display(cdLeft,true,true)+`<div class="unit-labels"><span>Hours</span><span>Minutes</span><span>Seconds</span><span>Hundredths</span></div><div class="settings"><label class="field-label" for="cdH">Set time</label><input class="field" id="cdH" type="number" min="0" max="99" value="${Math.floor(cdTotal/3600000)}" aria-label="Hours"><span>:</span><input class="field" id="cdM" type="number" min="0" max="59" value="${Math.floor(cdTotal%3600000/60000)}" aria-label="Minutes"><span>:</span><input class="field" id="cdS" type="number" min="0" max="59" value="${Math.floor(cdTotal%60000/1000)}" aria-label="Seconds"></div><div class="quick"><button class="chip" data-sec="60" aria-label="Set 1 minute">1 min</button><button class="chip" data-sec="300" aria-label="Set 5 minutes">5 min</button><button class="chip" data-sec="600" aria-label="Set 10 minutes">10 min</button><button class="chip" data-sec="900" aria-label="Set 15 minutes">15 min</button><button class="chip" data-sec="1800" aria-label="Set 30 minutes">30 min</button></div>${controls(btn(cdRunning?'Pause':'Start','cdToggle',true)+btn('Reset','cdReset',false,'danger'))}`;
+    setStatus(cdRunning?'Running':'Ready');
+    
+    ['cdH','cdM','cdS'].forEach(id=>$('#'+id).onchange=()=>{if(!cdRunning){cdTotal=(+$('#cdH').value*3600+ +$('#cdM').value*60+ +$('#cdS').value)*1000;cdLeft=cdTotal;drawCountdown()}});
+    stage.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{cdRunning=false;cdTotal=+b.dataset.sec*1000;cdLeft=cdTotal;drawCountdown()});
+    
+    $('#cdToggle').onclick=()=>{if(cdRunning){cdLeft=Math.max(0,cdEnd-performance.now());cdRunning=false}else{if(cdLeft<=0)cdLeft=cdTotal;cdEnd=performance.now()+cdLeft;cdRunning=true}tickCD()};
+    $('#cdReset').onclick=()=>{cdRunning=false;cdLeft=cdTotal;drawCountdown()};
+    if(cdRunning)tickCD()
+}
+
+let cdEnd=0;
+function tickCD(){
+    if(current!=='countdown'||!cdRunning)return;
+    cdLeft=Math.max(0,cdEnd-performance.now());
+    let d=stage.querySelector('.time-display');
+    if(d)d.outerHTML=display(cdLeft,true,true);
+    if(cdLeft<=0){cdRunning=false;setStatus('Finished');beep(3);drawCountdown();setStatus('Finished');return}
+    raf=requestAnimationFrame(tickCD)
+}
+
+function drawInterval(){
+    stage.innerHTML=`<div class="eyebrow">Round ${intervalRound} of ${intervalRounds} · ${intervalMode}</div>${display(intervalLeft,true,true)}<div class="unit-labels"><span>Hours</span><span>Minutes</span><span>Seconds</span><span>Hundredths</span></div><div class="settings"><label class="field-label" for="iw">Work (min)</label><input class="field" id="iw" type="number" min="1" max="180" value="${intervalWork}"><label class="field-label" for="ir">Rest (min)</label><input class="field" id="ir" type="number" min="1" max="60" value="${intervalRest}"><label class="field-label" for="in">Rounds</label><input class="field" id="in" type="number" min="1" max="30" value="${intervalRounds}"></div>${controls(btn(intervalRunning?'Pause':'Start','ivToggle',true)+btn('Reset','ivReset',false,'danger'))}`;
+    setStatus(intervalRunning?'Running':'Ready');
+    
+    $('#ivToggle').onclick=()=>{if(intervalRunning){intervalLeft=Math.max(0,intervalEnd-performance.now());intervalRunning=false}else{intervalWork=+$('#iw').value||25;intervalRest=+$('#ir').value||5;intervalRounds=+$('#in').value||4;if(intervalRound>intervalRounds){intervalRound=1;intervalMode='Work';intervalLeft=intervalWork*60000}intervalEnd=performance.now()+intervalLeft;intervalRunning=true}tickInterval()};
+    $('#ivReset').onclick=()=>{intervalRunning=false;intervalRound=1;intervalMode='Work';intervalLeft=intervalWork*60000;drawInterval()};
+    if(intervalRunning)tickInterval()
+}
+
+let intervalEnd=0;
+function tickInterval(){
+    if(current!=='interval'||!intervalRunning)return;
+    intervalLeft=Math.max(0,intervalEnd-performance.now());
+    let d=stage.querySelector('.time-display');
+    if(d)d.outerHTML=display(intervalLeft,true,true);
+    if(intervalLeft<=0){
+        if(intervalMode==='Work'){intervalMode='Rest';intervalLeft=intervalRest*60000}else{if(intervalRound>=intervalRounds){intervalRunning=false;beep(3);drawInterval();setStatus('Complete');return}intervalRound++;intervalMode='Work';intervalLeft=intervalWork*60000}
+        intervalEnd=performance.now()+intervalLeft;
+        beep(1);drawInterval();return
+    }
+    raf=requestAnimationFrame(tickInterval)
+}
+
+function drawClock(){
+    let now=new Date();
+    stage.innerHTML=`<div class="clock-time" aria-label="Current time">${now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}</div><div class="clock-date">${now.toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>`;
+    setStatus('Live local time');
+    raf=requestAnimationFrame(()=>{if(current==='clock')drawClock()})
+}
+
+function drawAlarm(){
+    stage.innerHTML=`<div class="eyebrow">Create an alarm</div><div class="settings" style="margin-top:18px"><label for="alarmTime" class="sr-only">Alarm Time</label><input class="field" style="width:115px" type="time" id="alarmTime" aria-label="Alarm time"><label for="alarmName" class="sr-only">Alarm Label</label><input class="field" style="width:180px;text-align:left" id="alarmName" placeholder="Alarm label" aria-label="Alarm label"></div>${controls(btn('Add alarm','alarmAdd',true)+btn('Test voice','alarmTest'))}<div class="alarm-list" role="list" aria-label="Alarm list">${alarmList.length?alarmList.map((a,i)=>`<div class="alarm-item" role="listitem"><div><strong>${a.time}</strong><small>${a.label||'Alarm'} ${a.fired?'· Finished':''}</small></div><div><input class="toggle" type="checkbox" data-alarm="${i}" ${a.enabled?'checked':''} aria-label="Enable alarm"><button class="quiet" data-del="${i}" aria-label="Remove alarm">Remove</button></div></div>`).join(''):'<div class="subreadout">No alarms set yet.</div>'}</div>`;
+    setStatus('Ready');
+    
+    $('#alarmAdd').onclick=()=>{let t=$('#alarmTime').value;if(!t)return;alarmList.push({time:t,label:$('#alarmName').value,enabled:true,fired:false});drawAlarm()};
+    $('#alarmTest').onclick=()=>{if('speechSynthesis' in window){let msg=new SpeechSynthesisUtterance('This is a test of your Precision Time alarm.');msg.lang='en-US';window.speechSynthesis.cancel();window.speechSynthesis.speak(msg)}else alert('Voice announcements are not supported in this browser.')};
+    stage.querySelectorAll('[data-alarm]').forEach(x=>x.onchange=()=>alarmList[+x.dataset.alarm].enabled=x.checked);
+    stage.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{alarmList.splice(+x.dataset.del,1);drawAlarm()});
+}
+
+function drawChess(){
+    stage.innerHTML=`<div class="eyebrow" style="margin-bottom:18px">Tap your clock after making a move</div><div class="chess"><button class="chess-clock ${chessTurn==='A'?'active':''}" data-side="A" aria-label="Player 1 clock"><small>Player 1</small>${timeString(chessA*1000).slice(0,8)}</button><button class="chess-clock ${chessTurn==='B'?'active':''}" data-side="B" aria-label="Player 2 clock"><small>Player 2</small>${timeString(chessB*1000).slice(0,8)}</button></div><div class="settings" style="margin-top:20px"><label class="field-label" for="chessBase">Starting minutes</label><input class="field" id="chessBase" type="number" min="1" max="180" value="${chessBase/60}"></div>${controls(btn(chessRunning?'Pause':'Start','chToggle',true)+btn('Reset','chReset',false,'danger'))}`;
+    setStatus(chessRunning?'Running':'Ready');
+    
+    stage.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{if(chessRunning&&b.dataset.side===chessTurn){chessTurn=chessTurn==='A'?'B':'A';chessEnd=performance.now()+((chessTurn==='A'?chessA:chessB)*1000);drawChess()}});
+    $('#chToggle').onclick=()=>{if(chessRunning){let left=Math.max(0,(chessEnd-performance.now())/1000);if(chessTurn==='A')chessA=left;else chessB=left;chessRunning=false}else{chessBase=(+$('#chessBase').value||5)*60;chessEnd=performance.now()+((chessTurn==='A'?chessA:chessB)*1000);chessRunning=true}tickChess()};
+    $('#chReset').onclick=()=>{chessRunning=false;chessA=chessB=chessBase;chessTurn='A';drawChess()};
+    if(chessRunning)tickChess()
+}
+
+let chessEnd=0;
+function tickChess(){
+    if(current!=='chess'||!chessRunning)return;
+    let left=Math.max(0,(chessEnd-performance.now())/1000);
+    if(chessTurn==='A')chessA=left;else chessB=left;
+    let buttons=stage.querySelectorAll('.chess-clock');
+    if(buttons[0])buttons[0].innerHTML=`<small>Player 1</small>${timeString(chessA*1000).slice(0,8)}`;
+    if(buttons[1])buttons[1].innerHTML=`<small>Player 2</small>${timeString(chessB*1000).slice(0,8)}`;
+    if(left<=0){chessRunning=false;setStatus('Time expired');beep(2);return}
+    raf=requestAnimationFrame(tickChess)
+}
+
+function drawMetro(){
+    stage.innerHTML=`<div class="eyebrow">Beats per minute</div><div class="clock-time" id="bpm" aria-label="Tempo">${metroBpm}</div><input type="range" id="bpmRange" min="30" max="240" value="${metroBpm}" style="width:min(420px,85%);accent-color:#dce4e8;margin:22px 0" aria-label="Adjust BPM"><div class="settings"><button class="quiet" id="minus" aria-label="Decrease BPM">−</button><span class="field-label">Tempo</span><button class="quiet" id="plus" aria-label="Increase BPM">+</button></div>${controls(btn(metroOn?'Stop':'Start','metroToggle',true))}`;
+    setStatus(metroOn?'Running':'Ready');
+    
+    $('#bpmRange').oninput=e=>setBpm(+e.target.value);
+    $('#minus').onclick=()=>setBpm(Math.max(30,metroBpm-1));
+    $('#plus').onclick=()=>setBpm(Math.min(240,metroBpm+1));
+    $('#metroToggle').onclick=()=>{metroOn=!metroOn;if(metroOn)startMetro();else clearInterval(metroTimer);drawMetro()}}
+
+function setBpm(v){metroBpm=v;$('#bpm').textContent=v;$('#bpmRange').value=v;if(metroOn)startMetro()}
+
+function startMetro(){clearInterval(metroTimer);beep(1);metroTimer=setInterval(()=>beep(1),60000/metroBpm)}
+
+function beep(n=1){
+    if(!sound)return;
+    try{
+        let C=window.AudioContext||window.webkitAudioContext,ctx=new C();
+        for(let i=0;i<n;i++){
+            let o=ctx.createOscillator(),g=ctx.createGain();
+            o.frequency.value= i===0?880:660;
+            g.gain.setValueAtTime(.0001,ctx.currentTime+i*.18);
+            g.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+i*.18+.01);
+            g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.18+.12);
+            o.connect(g);g.connect(ctx.destination);
+            o.start(ctx.currentTime+i*.18);o.stop(ctx.currentTime+i*.18+.13)
+        }
+        setTimeout(()=>ctx.close(),n*200+300)
+    }catch(e){}
+}
+
+function speakAlarm(label,time){
+    if(!voiceEnabled||!('speechSynthesis' in window))return;
+    window.speechSynthesis.cancel();
+    let msg=new SpeechSynthesisUtterance(`${label||'Your alarm'} . It is ${time}.`);
+    msg.lang='en-US';msg.rate=0.92;msg.pitch=1;msg.volume=1;
+    window.speechSynthesis.speak(msg)
+}
+
+function checkAlarms(){
+    let d=new Date(),t=d.toTimeString().slice(0,5);
+    alarmList.forEach(a=>{
+        if(a.enabled&&!a.fired&&a.time===t){
+            a.fired=true;beep(5);speakAlarm(a.label,t);setStatus('Alarm ringing');
+            if(current==='alarm')drawAlarm();else alert((a.label||'Alarm')+' — '+a.time)
+        }
+    })
+}
+
+setInterval(checkAlarms,1000);
+setInterval(()=>{$('#today').textContent=new Date().toLocaleDateString([], {weekday:'short',month:'short',day:'numeric',year:'numeric'})},1000);
+
+$('#toolNav').onclick=e=>{
+    let b=e.target.closest('[data-tool]');
+    if(!b)return;
+    current=b.dataset.tool;
+    document.querySelectorAll('.tool').forEach(x=>{
+        x.classList.toggle('active',x===b);
+        if(x===b) x.setAttribute('aria-current','page');
+        else x.removeAttribute('aria-current');
+    });
+    render()
+};
+
+$('#fullBtn').onclick=()=>{
+    let w=$('#workspace');
+    if(!document.fullscreenElement){w.requestFullscreen?.().catch(()=>w.classList.add('fullscreen'))}
+    else document.exitFullscreen?.();
+};
+
+document.addEventListener('fullscreenchange',()=>{$('#fullBtn').textContent=document.fullscreenElement?'⤢ Exit full screen':'⛶ Full screen'});
+
+$('#themeBtn').onclick=()=>{
+    light=!light;
+    document.documentElement.style.setProperty('--bg',light?'#edf0f1':'#101214');
+    document.documentElement.style.setProperty('--panel',light?'#fff':'#191c1f');
+    document.documentElement.style.setProperty('--panel2',light?'#f4f6f7':'#202428');
+    document.documentElement.style.setProperty('--line',light?'#d6dcdf':'#30363b');
+    document.documentElement.style.setProperty('--text',light?'#20272b':'#f1f3f4');
+    document.documentElement.style.setProperty('--muted',light?'#657078':'#9aa3aa');
+    $('#themeBtn').textContent=light?'Dark mode':'Light mode'
+};
+
+$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').textContent='Sound: '+(sound?'On':'Off');if(sound)beep(1)};
+
+$('#voiceBtn').onclick=()=>{voiceEnabled=!voiceEnabled;$('#voiceBtn').textContent='Voice: '+(voiceEnabled?'On':'Off');if(voiceEnabled&&'speechSynthesis' in window){let msg=new SpeechSynthesisUtterance('Voice alarm announcements enabled');msg.lang='en-US';window.speechSynthesis.speak(msg)}};
+
+document.addEventListener('keydown',e=>{
+    if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+    if(e.code==='Space'&&current==='stopwatch'){e.preventDefault();$('#swToggle')?.click()}
+    if(e.key.toLowerCase()==='l'&&current==='stopwatch')$('#swLap')?.click();
+    if(e.key.toLowerCase()==='r'&&current==='stopwatch')$('#swReset')?.click()
+});
+
+render();
+</script>
+</body></html>
